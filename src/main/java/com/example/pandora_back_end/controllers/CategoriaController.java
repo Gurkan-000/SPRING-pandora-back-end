@@ -20,12 +20,14 @@ public class CategoriaController {
 
     @GetMapping
     public ResponseEntity<List<Categoria>> listar() {
-        return ResponseEntity.ok(categoriaService.listar());
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(categoriaService.listar());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Categoria> buscarPorId(@PathVariable UUID id) {
-        return ResponseEntity.ok(categoriaService.buscarPorId(id));
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(categoriaService.buscarPorId(id));
     }
 
     @PostMapping
@@ -39,7 +41,8 @@ public class CategoriaController {
             @PathVariable UUID id,
             @RequestBody Categoria categoria) {
 
-        return ResponseEntity.ok(categoriaService.actualizar(id, categoria));
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(categoriaService.actualizar(id, categoria));
     }
 
     @DeleteMapping("/{id}")
