@@ -25,7 +25,8 @@ public class ProductoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Producto> buscarPorId(@PathVariable UUID id) {
-        return ResponseEntity.ok(productoService.buscarPorId(id));
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(productoService.buscarPorId(id));
     }
 
     @PostMapping
@@ -39,7 +40,8 @@ public class ProductoController {
             @PathVariable UUID id,
             @RequestBody Producto producto) {
 
-        return ResponseEntity.ok(productoService.actualizar(id, producto));
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(productoService.actualizar(id, producto));
     }
 
     @DeleteMapping("/{id}")
